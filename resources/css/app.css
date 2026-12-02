@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+/* =================================
+   TEMA FIGMA PUSAT RILIS
+================================= */
+
+:root {
+    --primary: #e63946;
+    --primary-hover: #c92d3a;
+    --background: #0f0f14;
+    --card: #1a1a22;
+    --border: #34343f;
+}
+
+/* AKSEN (menimpa warna indigo bawaan Tailwind) */
+.text-indigo-400,
+.text-indigo-300 {
+    color: #ffc93c !important;
+}
+
+.bg-indigo-600 {
+    background-color: #e63946 !important;
+}
+
+.hover\:bg-indigo-700:hover {
+    background-color: #c92d3a !important;
+}
+
+.bg-indigo-500\/20,
+.bg-indigo-500\/10 {
+    background-color: #3a2a1a !important;
+}
+
+.border-indigo-500\/30,
+.border-indigo-500\/20 {
+    border-color: #34343f !important;
+}
+
+.focus\:border-indigo-500:focus {
+    border-color: #e63946 !important;
+}
+
+.focus\:ring-indigo-500\/20:focus {
+    --tw-ring-color: rgb(230 57 70 / 25%) !important;
+}
+
+.text-slate-400 {
+    color: #a9a7b5 !important;
+}
+
+/* LOGO DAN NAVBAR */
+.logo,
+.admin-logo,
+.auth-logo {
+    color: #f5f1e8 !important;
+}
+
+/* =================================
+   LAYOUT ADMIN (navbar atas, sesuai Figma)
+================================= */
+
+body.admin-layout {
+    background-color: #0f0f14;
+    color: #f5f1e8;
+    font-family: "Inter", system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 80px;
+    background-color: #0f0f14;
+    border-bottom: 1px solid #34343f;
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Anton", sans-serif;
+    font-size: 26px;
+    letter-spacing: 1.04px;
+    text-transform: uppercase;
+}
+
+.admin-logo::before {
+    content: "PR";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #e63946;
+    font-size: 20px;
+    letter-spacing: 0;
+}
+
+.admin-menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.admin-menu a {
+    color: #a9a7b5;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.admin-menu a.active {
+    background-color: transparent !important;
+    color: #ffc93c !important;
+    font-weight: 600;
+}
+
+.admin-menu a:hover {
+    background-color: transparent;
+    color: #f5f1e8;
+}
+
+.admin-sidebar form {
+    margin: 0;
+}
+
+.admin-logout {
+    padding: 11px 22px;
+    border: 1px solid #34343f;
+    border-radius: 12px;
+    background: transparent;
+    color: #f5f1e8;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-logout:hover {
+    background-color: #24242f;
+}
+
+.admin-main {
+    padding: 0 80px 40px;
+}
+
+/* HEADER HALAMAN: subjudul di atas, judul besar di bawah */
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+}
+
+.admin-header > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+}
+
+.admin-heading {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: 52px;
+    letter-spacing: 0.52px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.admin-subtitle {
+    font-size: 14px;
+    color: #a9a7b5;
+}
+
+/* TOMBOL ADMIN */
+.admin-header button,
+.admin-main form button[type="submit"],
+.admin-form-actions button[type="submit"],
+.admin-main > a {
+    padding: 13px 26px;
+    border-radius: 12px;
+    background-color: #e63946;
+    color: #f5f1e8;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.admin-header button:hover,
+.admin-main form button[type="submit"]:hover,
+.admin-form-actions button[type="submit"]:hover,
+.admin-main > a:hover {
+    background-color: #c92d3a;
+}
+
+/* KARTU STATISTIK */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+    background-color: #1a1a22;
+    border: 1px solid #34343f;
+    border-radius: 16px;
+}
+
+.admin-stat-label {
+    font-size: 14px;
+    color: #a9a7b5;
+}
+
+.admin-stat-number {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.2;
+    color: #f5f1e8;
+}
+
+.admin-stat-card:nth-child(2) .admin-stat-number {
+    color: #ffc93c;
+}
+
+/* TABEL */
+.admin-table-container {
+    overflow: hidden;
+    padding: 0;
+    background-color: #1a1a22;
+    border: 1px solid #34343f;
+    border-radius: 16px;
+}
+
+.admin-table-container > div:first-child {
+    margin: 0;
+    padding: 20px 24px;
+}
+
+.admin-table-container h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    padding: 12px 24px;
+    background-color: #24242f;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #a9a7b5;
+}
+
+.admin-table td {
+    padding: 16px 24px;
+    border-top: 1px solid #34343f;
+    font-size: 15px;
+    color: #f5f1e8;
+}
+
+.admin-table td:first-child,
+.admin-table td:last-child {
+    color: #a9a7b5;
+}
+
+.admin-table td:nth-child(2) {
+    font-weight: 600;
+}
+
+.admin-table td a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 99px;
+    background-color: #3a2a1a;
+    color: #ffc93c;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.admin-table td a:hover {
+    background-color: #e63946;
+    color: #f5f1e8;
+}
+
+/* FORM LOGIN DAN REGISTER */
+.auth-button {
+    background-color: #e63946;
+}
+
+.auth-button:hover {
+    background-color: #c92d3a;
+}
+
+.auth-footer a {
+    color: #ffc93c;
+}
+
+.auth-group input:focus {
+    border-color: #e63946;
+}
+
+/* CARD GAME */
+.game-card:hover {
+    border-color: #e63946;
+}
+
+.game-category {
+    color: #ffc93c;
+}
+
+.game-button {
+    background-color: #e63946;
+}
+
+.game-button:hover {
+    background-color: #c92d3a;
+}
+
+/* TOMBOL DETAIL GAME */
+.back-link {
+    color: #ffc93c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 16px;
+    }
+
+    .admin-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .admin-menu a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .admin-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .admin-heading {
+        font-size: 36px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+    }
+
+    .admin-stat-number {
+        font-size: 40px;
+    }
+
+    .admin-table-container {
+        padding: 15px;
+    }
+}
+
+@media print {
+    .admin-sidebar {
+        display: none !important;
+    }
+
+    .admin-main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
